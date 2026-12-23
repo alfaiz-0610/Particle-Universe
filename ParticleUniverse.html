@@ -1,0 +1,829 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#050713">
+<title>PARTICLE UNIVERSE</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #050713;
+    color: white;
+    font-family: Arial, sans-serif;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: none;
+}
+
+canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    touch-action: none;
+}
+
+.topbar {
+    position: fixed;
+    top: 18px;
+    left: 20px;
+    z-index: 5;
+    pointer-events: none;
+}
+
+.logo {
+    font-size: 19px;
+    font-weight: 900;
+    letter-spacing: 4px;
+    background: linear-gradient(90deg,#fff,#8c9cff,#55eaff);
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.subtitle {
+    margin-top: 5px;
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: #8792b7;
+}
+
+.panel {
+    position: fixed;
+    z-index: 10;
+    top: 18px;
+    right: 18px;
+    width: 225px;
+    padding: 16px;
+    border: 1px solid rgba(135,160,255,.18);
+    border-radius: 16px;
+    background: rgba(8,12,32,.82);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    box-shadow: 0 10px 40px #0005;
+    max-height: calc(100dvh - 36px);
+    overflow-y: auto;
+    touch-action: pan-y;
+    transition: transform .35s cubic-bezier(.2,.8,.2,1);
+}
+
+.panel.hidden {
+    transform: translateX(calc(100% + 18px));
+}
+
+.panel h3 {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #91a5ff;
+    margin-bottom: 14px;
+}
+
+.section {
+    margin-bottom: 15px;
+}
+
+.section label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: #b7c1df;
+    margin-bottom: 8px;
+}
+
+.section label span {
+    color: #70eaff;
+}
+
+input[type=range] {
+    width: 100%;
+    accent-color: #65dfff;
+    height: 4px;
+    touch-action: pan-x;
+}
+
+button, select {
+    border: 1px solid rgba(130,160,255,.2);
+    background: rgba(75,100,180,.13);
+    color: white;
+    border-radius: 9px;
+    padding: 10px 8px;
+    font-size: 10px;
+    cursor: pointer;
+    touch-action: manipulation;
+}
+
+button:active {
+    transform: scale(.96);
+}
+
+button.active {
+    background: rgba(72,190,255,.23);
+    border-color: #62dfff;
+    color: #8ceaff;
+}
+
+.buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+}
+
+select {
+    width: 100%;
+    outline: none;
+}
+
+select option {
+    background: #10172c;
+}
+
+.menu-toggle {
+    position: fixed;
+    z-index: 12;
+    top: 50%;
+    right: 243px;
+    width: 30px;
+    height: 58px;
+    transform: translateY(-50%);
+    border: 1px solid rgba(135,160,255,.3);
+    border-right: 0;
+    border-radius: 12px 0 0 12px;
+    background: rgba(10,17,42,.9);
+    color: #82eaff;
+    font-size: 21px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(12px);
+    transition: right .35s cubic-bezier(.2,.8,.2,1);
+}
+
+.menu-toggle.closed {
+    right: 0;
+}
+
+.stats {
+    position: fixed;
+    bottom: 18px;
+    left: 20px;
+    z-index: 4;
+    font-size: 10px;
+    line-height: 1.8;
+    letter-spacing: 1px;
+    color: #8995b9;
+    pointer-events: none;
+}
+
+.stats strong {
+    color: #7beaff;
+    font-weight: normal;
+}
+
+.hint {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 4;
+    font-size: 10px;
+    color: #7885aa;
+    text-align: right;
+    pointer-events: none;
+}
+
+@media(max-width:600px) {
+    .panel {
+        width: 175px;
+        right: 10px;
+        top: 75px;
+        padding: 12px;
+    }
+
+    .panel.hidden {
+        transform: translateX(calc(100% + 10px));
+    }
+
+    .topbar {
+        top: 17px;
+        left: 13px;
+    }
+
+    .logo {
+        font-size: 16px;
+    }
+
+    .subtitle {
+        font-size: 8px;
+    }
+
+    .menu-toggle {
+        right: 185px;
+        width: 27px;
+        height: 52px;
+    }
+
+    .menu-toggle.closed {
+        right: 0;
+    }
+
+    .stats {
+        left: 12px;
+        bottom: 12px;
+        font-size: 9px;
+    }
+
+    .hint {
+        right: 12px;
+        bottom: 12px;
+        font-size: 9px;
+    }
+}
+
+@media(max-height:500px) {
+    .panel {
+        top: 8px;
+        max-height: calc(100dvh - 16px);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="universe"></canvas>
+
+<div class="topbar">
+    <div class="logo">PARTICLE UNIVERSE</div>
+    <div class="subtitle">EXPLORE THE INFINITE</div>
+</div>
+
+<div class="panel" id="panel">
+
+    <h3>UNIVERSE CONTROL</h3>
+
+    <div class="section">
+        <label>Particle count <span id="countValue">900</span></label>
+        <input id="count" type="range" min="200" max="1800" step="100" value="900">
+    </div>
+
+    <div class="section">
+        <label>Simulation speed <span id="speedValue">1.0x</span></label>
+        <input id="speed" type="range" min="0.2" max="3" step="0.1" value="1">
+    </div>
+
+    <div class="section">
+        <label>Gravity <span id="gravityValue">50%</span></label>
+        <input id="gravity" type="range" min="0" max="100" value="50">
+    </div>
+
+    <div class="section">
+        <label>Cosmic theme</label>
+        <select id="theme">
+            <option value="galaxy">Galaxy Blue</option>
+            <option value="nebula">Nebula Purple</option>
+            <option value="fire">Solar Fire</option>
+            <option value="ice">Arctic Ice</option>
+            <option value="matrix">Emerald Universe</option>
+        </select>
+    </div>
+
+    <div class="section">
+        <label>Interaction mode</label>
+        <div class="buttons">
+            <button class="active" id="attract">Attract</button>
+            <button id="repel">Repel</button>
+            <button id="blackhole">Black Hole</button>
+            <button id="normal">Normal</button>
+        </div>
+    </div>
+
+    <div class="buttons">
+        <button id="explode">✦ SUPERNOVA</button>
+        <button id="pause">Ⅱ PAUSE</button>
+        <button id="reset">↻ RESET</button>
+        <button id="fullscreen">⛶ FULLSCREEN</button>
+    </div>
+
+</div>
+
+<button class="menu-toggle" id="menuToggle" aria-label="Hide controls">›</button>
+
+<div class="stats">
+    PARTICLES: <strong id="particleStat">900</strong><br>
+    MODE: <strong id="modeStat">ATTRACT</strong><br>
+    STATUS: <strong id="statusStat">RUNNING</strong>
+</div>
+
+<div class="hint">
+    TOUCH TO CONTROL<br>
+    TAP FOR COSMIC ENERGY
+</div>
+
+<script>
+const canvas = document.getElementById("universe");
+const ctx = canvas.getContext("2d", { alpha: false });
+
+let W, H, DPR;
+let particles = [];
+let stars = [];
+
+let running = true;
+let mode = "attract";
+
+let pointer = {
+    x: -1000,
+    y: -1000,
+    down: false,
+    pulseUntil: 0,
+    pointerId: null
+};
+
+let speed = 1;
+let gravity = 0.5;
+let targetCount = 900;
+let theme = "galaxy";
+
+let lastTime = 0;
+let elapsed = 0;
+
+const palettes = {
+    galaxy: ["#66eaff","#648cff","#b18aff","#ffffff"],
+    nebula: ["#ff7bea","#a477ff","#667bff","#ffffff"],
+    fire: ["#ffdf72","#ff8b45","#ff4c83","#ffffff"],
+    ice: ["#ffffff","#8ceaff","#4e9fff","#b4a0ff"],
+    matrix: ["#a0ffba","#3dff9b","#00bfa5","#ffffff"]
+};
+
+function resize() {
+    DPR = Math.min(window.devicePixelRatio || 1, 1.25);
+
+    W = window.innerWidth;
+    H = window.innerHeight;
+
+    canvas.width = Math.floor(W * DPR);
+    canvas.height = Math.floor(H * DPR);
+
+    canvas.style.width = W + "px";
+    canvas.style.height = H + "px";
+
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+
+    createStars();
+}
+
+function random(min, max) {
+    return Math.random() * (max - min) + min;
+}
+
+function createStars() {
+    stars = [];
+
+    const amount = Math.min(220, Math.floor(W * H / 4500));
+
+    for (let i = 0; i < amount; i++) {
+        stars.push({
+            x: Math.random() * W,
+            y: Math.random() * H,
+            size: random(.3, 1.5),
+            alpha: random(.15, .8),
+            phase: random(0, 6.28)
+        });
+    }
+}
+
+function createParticle(x, y, angle, velocity) {
+    const colors = palettes[theme];
+
+    return {
+        x,
+        y,
+        vx: Math.cos(angle) * velocity,
+        vy: Math.sin(angle) * velocity,
+        size: random(.6, 2.1),
+        color: colors[Math.floor(Math.random() * colors.length)],
+        phase: random(0, 6.28),
+        life: random(.7, 1.4)
+    };
+}
+
+function initialize() {
+    particles = [];
+
+    const cx = W / 2;
+    const cy = H / 2;
+
+    for (let i = 0; i < targetCount; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const distance = Math.sqrt(Math.random()) * Math.min(W, H) * .46;
+
+        const x = cx + Math.cos(angle) * distance;
+        const y = cy + Math.sin(angle) * distance * .7;
+
+        const orbit = random(.1, 1.1);
+
+        particles.push({
+            x,
+            y,
+            vx: -Math.sin(angle) * orbit,
+            vy: Math.cos(angle) * orbit,
+            size: random(.6, 2),
+            color: palettes[theme][Math.floor(Math.random() * palettes[theme].length)],
+            phase: random(0, 6.28),
+            life: random(.7, 1.4)
+        });
+    }
+}
+
+function burst(x, y, amount = 180, force = 5) {
+    for (let i = 0; i < amount; i++) {
+        particles.push(
+            createParticle(
+                x,
+                y,
+                random(0, Math.PI * 2),
+                random(.5, force)
+            )
+        );
+    }
+
+    if (particles.length > 2400) {
+        particles.splice(0, particles.length - 2400);
+    }
+}
+
+function drawBackground() {
+    ctx.fillStyle = "rgba(5,7,19,0.23)";
+    ctx.fillRect(0, 0, W, H);
+
+    for (const star of stars) {
+        const twinkle = .5 + Math.sin(elapsed * 1.3 + star.phase) * .35;
+
+        ctx.fillStyle = `rgba(180,205,255,${star.alpha * twinkle})`;
+        ctx.fillRect(star.x, star.y, star.size, star.size);
+    }
+}
+
+function update(dt) {
+    const cx = W / 2;
+    const cy = H / 2;
+
+    const gravityStrength = gravity * .035;
+
+    const pulseActive = elapsed < pointer.pulseUntil;
+
+    for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+
+        let dx = cx - p.x;
+        let dy = cy - p.y;
+
+        let distance = Math.sqrt(dx * dx + dy * dy + 100);
+
+        const orbitForce = gravityStrength / Math.max(distance, 20);
+
+        p.vx += (-dy / distance) * orbitForce * 22 * dt;
+        p.vy += (dx / distance) * orbitForce * 22 * dt;
+
+        // Touch and mouse attraction / repulsion
+        if (pointer.down || pulseActive || mode === "blackhole") {
+            const px = pointer.x - p.x;
+            const py = pointer.y - p.y;
+
+            const d = Math.sqrt(px * px + py * py + 150);
+
+            if (d < 500) {
+                let direction = mode === "repel" ? -1 : 1;
+
+                let strength = mode === "blackhole" ? 2.5 : .09;
+
+                if (!pointer.down && pulseActive) {
+                    strength *= .65;
+                }
+
+                p.vx += direction * px / d * strength * dt * 60;
+                p.vy += direction * py / d * strength * dt * 60;
+            }
+        }
+
+        // Cosmic swirl
+        p.vx += Math.sin(elapsed * .35 + p.phase) * .009 * dt * 60;
+        p.vy += Math.cos(elapsed * .35 + p.phase) * .009 * dt * 60;
+
+        p.vx *= .996;
+        p.vy *= .996;
+
+        p.x += p.vx * speed * dt * 60;
+        p.y += p.vy * speed * dt * 60;
+
+        p.life -= .00008 * dt * 60;
+
+        if (
+            p.x < -50 || p.x > W + 50 ||
+            p.y < -50 || p.y > H + 50 ||
+            p.life <= 0
+        ) {
+            const angle = random(0, Math.PI * 2);
+            const r = random(10, Math.min(W, H) * .35);
+
+            p.x = cx + Math.cos(angle) * r;
+            p.y = cy + Math.sin(angle) * r;
+
+            p.vx = 0;
+            p.vy = 0;
+
+            p.life = random(.7, 1.4);
+
+            p.color = palettes[theme][
+                Math.floor(Math.random() * palettes[theme].length)
+            ];
+        }
+    }
+}
+
+function drawParticles() {
+    for (const p of particles) {
+        ctx.globalAlpha = Math.min(1, p.life);
+        ctx.fillStyle = p.color;
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fill();
+    }
+
+    ctx.globalAlpha = 1;
+}
+
+function drawCenter() {
+    const cx = W / 2;
+    const cy = H / 2;
+
+    const glow = ctx.createRadialGradient(cx, cy, 0, cx, cy, 100);
+
+    glow.addColorStop(0, "rgba(100,130,255,.09)");
+    glow.addColorStop(.4, "rgba(80,110,255,.035)");
+    glow.addColorStop(1, "rgba(5,7,19,0)");
+
+    ctx.fillStyle = glow;
+    ctx.fillRect(cx - 100, cy - 100, 200, 200);
+}
+
+function drawPointer() {
+    if (pointer.x < 0) return;
+
+    ctx.beginPath();
+
+    ctx.arc(
+        pointer.x,
+        pointer.y,
+        mode === "blackhole" ? 35 : 18,
+        0,
+        Math.PI * 2
+    );
+
+    ctx.strokeStyle = "rgba(115,210,255,.4)";
+    ctx.lineWidth = 1;
+    ctx.stroke();
+}
+
+function frame(timestamp) {
+    requestAnimationFrame(frame);
+
+    if (!lastTime) lastTime = timestamp;
+
+    const dt = Math.min((timestamp - lastTime) / 1000, .04);
+
+    lastTime = timestamp;
+
+    if (!running) return;
+
+    elapsed += dt;
+
+    drawBackground();
+    update(dt);
+    drawCenter();
+    drawParticles();
+    drawPointer();
+
+    document.getElementById("particleStat").textContent = particles.length;
+}
+
+function setMode(newMode) {
+    mode = newMode;
+
+    ["attract", "repel", "blackhole", "normal"].forEach(id => {
+        document.getElementById(id).classList.toggle("active", id === newMode);
+    });
+
+    document.getElementById("modeStat").textContent = newMode.toUpperCase();
+}
+
+function updateCount() {
+    const difference = targetCount - particles.length;
+
+    if (difference > 0) {
+        for (let i = 0; i < difference; i++) {
+            const angle = random(0, Math.PI * 2);
+            const radius = random(0, Math.min(W, H) * .4);
+
+            particles.push(
+                createParticle(
+                    W / 2 + Math.cos(angle) * radius,
+                    H / 2 + Math.sin(angle) * radius,
+                    angle,
+                    random(.1, .7)
+                )
+            );
+        }
+    } else if (difference < 0) {
+        particles.splice(targetCount);
+    }
+}
+
+// Improved pointer handling for touch and mouse
+function updatePointer(e) {
+    const rect = canvas.getBoundingClientRect();
+
+    pointer.x = e.clientX - rect.left;
+    pointer.y = e.clientY - rect.top;
+}
+
+canvas.addEventListener("pointerdown", e => {
+    if (e.pointerType === "mouse" && e.button !== 0) return;
+
+    e.preventDefault();
+
+    updatePointer(e);
+
+    pointer.down = true;
+    pointer.pointerId = e.pointerId;
+    pointer.pulseUntil = elapsed + .7;
+
+    try {
+        canvas.setPointerCapture(e.pointerId);
+    } catch (_) {}
+
+    if (mode === "normal") {
+        burst(pointer.x, pointer.y, 100, 4);
+    }
+}, { passive: false });
+
+canvas.addEventListener("pointermove", e => {
+    if (
+        pointer.pointerId !== null &&
+        e.pointerId !== pointer.pointerId
+    ) return;
+
+    updatePointer(e);
+
+    if (pointer.down && mode !== "normal") {
+        for (let i = 0; i < 3; i++) {
+            particles.push(
+                createParticle(
+                    pointer.x,
+                    pointer.y,
+                    random(0, Math.PI * 2),
+                    random(.1, 1)
+                )
+            );
+        }
+
+        if (particles.length > 2400) {
+            particles.splice(0, particles.length - 2400);
+        }
+    }
+}, { passive: false });
+
+function releasePointer(e) {
+    if (
+        pointer.pointerId !== null &&
+        e.pointerId !== undefined &&
+        e.pointerId !== pointer.pointerId
+    ) return;
+
+    pointer.down = false;
+    pointer.pointerId = null;
+}
+
+window.addEventListener("pointerup", releasePointer);
+window.addEventListener("pointercancel", releasePointer);
+
+window.addEventListener("blur", () => {
+    pointer.down = false;
+    pointer.pointerId = null;
+});
+
+canvas.addEventListener("contextmenu", e => e.preventDefault());
+
+// Controls
+document.getElementById("count").addEventListener("input", e => {
+    targetCount = Number(e.target.value);
+
+    document.getElementById("countValue").textContent = targetCount;
+
+    updateCount();
+});
+
+document.getElementById("speed").addEventListener("input", e => {
+    speed = Number(e.target.value);
+
+    document.getElementById("speedValue").textContent = speed.toFixed(1) + "x";
+});
+
+document.getElementById("gravity").addEventListener("input", e => {
+    gravity = Number(e.target.value) / 100;
+
+    document.getElementById("gravityValue").textContent = e.target.value + "%";
+});
+
+document.getElementById("theme").addEventListener("change", e => {
+    theme = e.target.value;
+
+    particles.forEach(p => {
+        p.color = palettes[theme][
+            Math.floor(Math.random() * palettes[theme].length)
+        ];
+    });
+});
+
+["attract", "repel", "blackhole", "normal"].forEach(id => {
+    document.getElementById(id).addEventListener("click", () => setMode(id));
+});
+
+document.getElementById("explode").addEventListener("click", () => {
+    burst(W / 2, H / 2, 400, 8);
+});
+
+document.getElementById("pause").addEventListener("click", e => {
+    running = !running;
+
+    e.target.textContent = running ? "Ⅱ PAUSE" : "▶ RESUME";
+
+    document.getElementById("statusStat").textContent =
+        running ? "RUNNING" : "PAUSED";
+});
+
+document.getElementById("reset").addEventListener("click", () => {
+    initialize();
+
+    ctx.fillStyle = "#050713";
+    ctx.fillRect(0, 0, W, H);
+});
+
+document.getElementById("fullscreen").addEventListener("click", async () => {
+    try {
+        if (!document.fullscreenElement) {
+            await document.documentElement.requestFullscreen();
+        } else {
+            await document.exitFullscreen();
+        }
+    } catch (error) {
+        console.log("Fullscreen unavailable", error);
+    }
+});
+
+// Slide-out menu
+const panel = document.getElementById("panel");
+const menuToggle = document.getElementById("menuToggle");
+
+menuToggle.addEventListener("click", () => {
+    const closed = panel.classList.toggle("hidden");
+
+    menuToggle.classList.toggle("closed", closed);
+
+    menuToggle.textContent = closed ? "‹" : "›";
+
+    menuToggle.setAttribute(
+        "aria-label",
+        closed ? "Show controls" : "Hide controls"
+    );
+});
+
+// Start
+window.addEventListener("resize", () => {
+    resize();
+
+    ctx.fillStyle = "#050713";
+    ctx.fillRect(0, 0, W, H);
+});
+
+resize();
+initialize();
+
+ctx.fillStyle = "#050713";
+ctx.fillRect(0, 0, W, H);
+
+requestAnimationFrame(frame);
+</script>
+
+</body>
+</html>
