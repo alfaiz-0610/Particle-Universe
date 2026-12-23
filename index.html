@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -19,7 +18,8 @@ touch-action:none
 }
 
 canvas{
-position:fixed;inset:0;width:100%;height:100%;
+position:fixed;inset:0;
+width:100%;height:100%;
 display:block;touch-action:none
 }
 
@@ -28,12 +28,14 @@ display:block;touch-action:none
 position:fixed;inset:0;z-index:30;
 display:flex;align-items:center;justify-content:center;
 background:radial-gradient(ellipse at center,#111b42 0%,#080d23 48%,#03050e 100%);
-overflow:hidden;
-transition:opacity .8s ease,visibility .8s ease;
+overflow-y:auto;
+transition:opacity .8s ease,visibility .8s ease
 }
 
 .intro.hide{
-opacity:0;visibility:hidden;pointer-events:none
+opacity:0;
+visibility:hidden;
+pointer-events:none
 }
 
 .intro-stars{
@@ -47,7 +49,8 @@ radial-gradient(1px 1px at 50% 50%,#fff,transparent),
 radial-gradient(2px 2px at 90% 15%,#fff,transparent);
 background-size:240px 240px;
 animation:starMove 35s linear infinite;
-opacity:.65
+opacity:.65;
+pointer-events:none
 }
 
 @keyframes starMove{
@@ -57,11 +60,10 @@ to{transform:translateY(-240px)}
 
 .intro-glow{
 position:absolute;width:300px;height:300px;
-border-radius:50%;
-background:#496bff;
-filter:blur(110px);
-opacity:.22;
-animation:glow 5s ease-in-out infinite alternate
+border-radius:50%;background:#496bff;
+filter:blur(110px);opacity:.22;
+animation:glow 5s ease-in-out infinite alternate;
+pointer-events:none
 }
 
 @keyframes glow{
@@ -73,12 +75,12 @@ to{transform:scale(1.3);opacity:.3}
 position:relative;z-index:2;
 width:min(90%,430px);
 text-align:center;
-padding:25px 15px;
+padding:25px 15px
 }
 
 .intro-tag{
 font-size:10px;letter-spacing:5px;
-color:#75dfff;margin-bottom:23px;
+color:#75dfff;margin-bottom:23px
 }
 
 .intro-title{
@@ -88,7 +90,7 @@ line-height:1.2;
 background:linear-gradient(100deg,#fff,#8b9cff,#53eaff);
 -webkit-background-clip:text;
 background-clip:text;color:transparent;
-text-shadow:0 0 35px #658bff44;
+text-shadow:0 0 35px #658bff44
 }
 
 .intro-subtitle{
@@ -106,9 +108,9 @@ margin:25px auto
 text-align:left;
 background:rgba(12,20,48,.55);
 border:1px solid rgba(130,165,255,.17);
-border-radius:15px;
-padding:17px;
+border-radius:15px;padding:17px;
 backdrop-filter:blur(12px);
+-webkit-backdrop-filter:blur(12px)
 }
 
 .instructions h3{
@@ -142,11 +144,14 @@ background:linear-gradient(100deg,#345bce,#087caa);
 color:white;font-size:12px;
 font-weight:bold;letter-spacing:3px;
 box-shadow:0 0 25px #388dff55;
-cursor:pointer;
-transition:.2s
+cursor:pointer;touch-action:manipulation;
+transition:transform .2s,box-shadow .2s
 }
 
-.enter-btn:active{transform:scale(.97)}
+.enter-btn:active{
+transform:scale(.97);
+box-shadow:0 0 35px #388dff99
+}
 
 .intro-credit{
 margin-top:23px;
@@ -181,7 +186,8 @@ letter-spacing:3px;color:#8792b7
 position:fixed;z-index:10;top:18px;right:18px;
 width:225px;padding:16px;
 border:1px solid rgba(135,160,255,.18);
-border-radius:16px;background:rgba(8,12,32,.82);
+border-radius:16px;
+background:rgba(8,12,32,.82);
 backdrop-filter:blur(16px);
 -webkit-backdrop-filter:blur(16px);
 box-shadow:0 10px 40px #0005;
@@ -190,7 +196,9 @@ overflow-y:auto;touch-action:pan-y;
 transition:transform .35s cubic-bezier(.2,.8,.2,1)
 }
 
-.panel.hidden{transform:translateX(calc(100% + 18px))}
+.panel.hidden{
+transform:translateX(calc(100% + 18px))
+}
 
 .panel h3{
 font-size:11px;letter-spacing:2px;
@@ -227,15 +235,18 @@ border-color:#62dfff;color:#8ceaff
 }
 
 .buttons{
-display:grid;grid-template-columns:1fr 1fr;gap:7px
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:7px
 }
 
 select{width:100%;outline:none}
 select option{background:#10172c}
 
 .menu-toggle{
-position:fixed;z-index:12;top:50%;
-right:243px;width:30px;height:58px;
+position:fixed;z-index:12;
+top:50%;right:243px;
+width:30px;height:58px;
 transform:translateY(-50%);
 border:1px solid rgba(135,160,255,.3);
 border-right:0;border-radius:12px 0 0 12px;
@@ -255,7 +266,9 @@ letter-spacing:1px;color:#8995b9;
 pointer-events:none
 }
 
-.stats strong{color:#7beaff;font-weight:normal}
+.stats strong{
+color:#7beaff;font-weight:normal
+}
 
 .hint{
 position:fixed;bottom:20px;right:20px;
@@ -272,16 +285,29 @@ pointer-events:none;white-space:nowrap
 }
 
 @media(max-width:600px){
-.panel{width:175px;right:10px;top:75px;padding:12px}
-.panel.hidden{transform:translateX(calc(100% + 10px))}
+.panel{
+width:175px;right:10px;top:75px;
+padding:12px
+}
+
+.panel.hidden{
+transform:translateX(calc(100% + 10px))
+}
+
 .topbar{top:17px;left:13px}
 .logo{font-size:16px}
 .subtitle{font-size:8px}
-.menu-toggle{right:185px;width:27px;height:52px}
+
+.menu-toggle{
+right:185px;width:27px;height:52px
+}
+
 .menu-toggle.closed{right:0}
+
 .stats{left:12px;bottom:12px;font-size:9px}
 .hint{right:12px;bottom:12px;font-size:9px}
 .credit{bottom:5px;font-size:8px}
+
 .intro-content{width:92%;padding:15px 5px}
 .instructions{padding:13px}
 .instruction{margin:9px 0;font-size:10px}
@@ -306,47 +332,68 @@ pointer-events:none;white-space:nowrap
 
 <!-- WELCOME SCREEN -->
 <div class="intro" id="intro">
+
     <div class="intro-stars"></div>
     <div class="intro-glow"></div>
 
     <div class="intro-content">
+
         <div class="intro-tag">WELCOME TO THE COSMOS</div>
 
-        <div class="intro-title">PARTICLE<br>UNIVERSE</div>
+        <div class="intro-title">
+            PARTICLE<br>UNIVERSE
+        </div>
 
-        <div class="intro-subtitle">EXPLORE THE INFINITE</div>
+        <div class="intro-subtitle">
+            EXPLORE THE INFINITE
+        </div>
 
         <div class="intro-divider"></div>
 
         <div class="instructions">
+
             <h3>HOW TO EXPLORE</h3>
 
             <div class="instruction">
                 <div class="instruction-icon">👆</div>
-                <div><strong>Touch & Move</strong><br>Interact with the cosmic particles.</div>
+                <div>
+                    <strong>Touch & Move</strong><br>
+                    Interact with the cosmic particles.
+                </div>
             </div>
 
             <div class="instruction">
                 <div class="instruction-icon">🧲</div>
-                <div><strong>Attract / Repel</strong><br>Pull particles towards you or push them away.</div>
+                <div>
+                    <strong>Attract / Repel</strong><br>
+                    Pull particles towards you or push them away.
+                </div>
             </div>
 
             <div class="instruction">
                 <div class="instruction-icon">🕳️</div>
-                <div><strong>Black Hole</strong><br>Create a powerful cosmic attraction.</div>
+                <div>
+                    <strong>Black Hole</strong><br>
+                    Create a powerful cosmic attraction.
+                </div>
             </div>
 
             <div class="instruction">
                 <div class="instruction-icon">✨</div>
-                <div><strong>Normal Mode</strong><br>Tap to create particle bursts.</div>
+                <div>
+                    <strong>Normal Mode</strong><br>
+                    Tap to create particle bursts.
+                </div>
             </div>
+
         </div>
 
-        <button class="enter-btn" id="enterBtn">
+        <button type="button" class="enter-btn" id="enterBtn">
             ENTER UNIVERSE &nbsp; →
         </button>
 
         <div class="intro-credit">MADE BY ALFAIZ</div>
+
     </div>
 </div>
 
@@ -356,21 +403,32 @@ pointer-events:none;white-space:nowrap
     <div class="subtitle">EXPLORE THE INFINITE</div>
 </div>
 
+<!-- CONTROL PANEL -->
 <div class="panel app-ui" id="panel">
+
     <h3>UNIVERSE CONTROL</h3>
 
     <div class="section">
-        <label>Particle count <span id="countValue">900</span></label>
+        <label>
+            Particle count
+            <span id="countValue">900</span>
+        </label>
         <input id="count" type="range" min="200" max="1800" step="100" value="900">
     </div>
 
     <div class="section">
-        <label>Simulation speed <span id="speedValue">1.0x</span></label>
+        <label>
+            Simulation speed
+            <span id="speedValue">1.0x</span>
+        </label>
         <input id="speed" type="range" min="0.2" max="3" step="0.1" value="1">
     </div>
 
     <div class="section">
-        <label>Gravity <span id="gravityValue">50%</span></label>
+        <label>
+            Gravity
+            <span id="gravityValue">50%</span>
+        </label>
         <input id="gravity" type="range" min="0" max="100" value="50">
     </div>
 
@@ -386,24 +444,30 @@ pointer-events:none;white-space:nowrap
     </div>
 
     <div class="section">
-        <label>Interaction mode</label>
+        <h3>INTERACTION MODE</h3>
+
         <div class="buttons">
-            <button class="active" id="attract">Attract</button>
-            <button id="repel">Repel</button>
-            <button id="blackhole">Black Hole</button>
-            <button id="normal">Normal</button>
+            <button type="button" class="active" id="attract">Attract</button>
+            <button type="button" id="repel">Repel</button>
+            <button type="button" id="blackhole">Black Hole</button>
+            <button type="button" id="normal">Normal</button>
         </div>
     </div>
 
-    <div class="buttons">
-        <button id="explode">✦ SUPERNOVA</button>
-        <button id="pause">Ⅱ PAUSE</button>
-        <button id="reset">↻ RESET</button>
-        <button id="fullscreen">⛶ FULLSCREEN</button>
+    <div class="section">
+        <h3>SIMULATION CONTROLS</h3>
+
+        <div class="buttons">
+            <button type="button" id="explode">✦ SUPERNOVA</button>
+            <button type="button" id="pause">Ⅱ PAUSE</button>
+            <button type="button" id="reset">↻ RESET</button>
+            <button type="button" id="fullscreen">⛶ FULLSCREEN</button>
+        </div>
     </div>
+
 </div>
 
-<button class="menu-toggle app-ui" id="menuToggle" aria-label="Hide controls">›</button>
+<button type="button" class="menu-toggle app-ui" id="menuToggle" aria-label="Hide controls">›</button>
 
 <div class="stats app-ui">
     PARTICLES: <strong id="particleStat">900</strong><br>
@@ -419,23 +483,36 @@ pointer-events:none;white-space:nowrap
 <div class="credit app-ui">MADE BY ALFAIZ</div>
 
 <script>
+"use strict";
+
+/* ELEMENTS */
 const canvas = document.getElementById("universe");
 const ctx = canvas.getContext("2d",{alpha:false});
 
-let W,H,DPR;
+const intro = document.getElementById("intro");
+const enterBtn = document.getElementById("enterBtn");
+
+const panel = document.getElementById("panel");
+const menuToggle = document.getElementById("menuToggle");
+
+const particleStat = document.getElementById("particleStat");
+const modeStat = document.getElementById("modeStat");
+const statusStat = document.getElementById("statusStat");
+
+/* ENTER UNIVERSE */
+enterBtn.addEventListener("click",()=>{
+    document.body.classList.add("entered");
+    intro.classList.add("hide");
+});
+
+/* VARIABLES */
+let W=0,H=0,DPR=1;
+
 let particles=[];
 let stars=[];
 
 let running=true;
 let mode="attract";
-
-let pointer={
-    x:-1000,
-    y:-1000,
-    down:false,
-    pulseUntil:0,
-    pointerId:null
-};
 
 let speed=1;
 let gravity=.5;
@@ -445,6 +522,15 @@ let theme="galaxy";
 let lastTime=0;
 let elapsed=0;
 
+let pointer={
+    x:-1000,
+    y:-1000,
+    down:false,
+    pulseUntil:0,
+    pointerId:null
+};
+
+/* COLOR PALETTES */
 const palettes={
     galaxy:["#00e5ff","#4169ff","#a855f7","#ffffff"],
     nebula:["#ff00cc","#9b5cff","#5b21b6","#ffb6ff"],
@@ -453,9 +539,15 @@ const palettes={
     matrix:["#b6ff00","#39ff14","#00cc66","#eaffea"]
 };
 
+/* RANDOM */
+function random(min,max){
+    return Math.random()*(max-min)+min;
+}
+
 /* CANVAS SETUP */
 function resize(){
     DPR=Math.min(window.devicePixelRatio||1,1.25);
+
     W=window.innerWidth;
     H=window.innerHeight;
 
@@ -466,16 +558,14 @@ function resize(){
     canvas.style.height=H+"px";
 
     ctx.setTransform(DPR,0,0,DPR,0,0);
-    createStars();
-}
 
-function random(min,max){
-    return Math.random()*(max-min)+min;
+    createStars();
 }
 
 /* STAR FIELD */
 function createStars(){
     stars=[];
+
     const amount=Math.min(220,Math.floor(W*H/4500));
 
     for(let i=0;i<amount;i++){
@@ -489,7 +579,7 @@ function createStars(){
     }
 }
 
-/* PARTICLE CREATION */
+/* CREATE PARTICLE */
 function createParticle(x,y,angle,velocity){
     const colors=palettes[theme];
 
@@ -512,6 +602,7 @@ function initialize(){
     const cy=H/2;
 
     for(let i=0;i<targetCount;i++){
+
         const angle=Math.random()*Math.PI*2;
         const distance=Math.sqrt(Math.random())*Math.min(W,H)*.46;
 
@@ -531,12 +622,14 @@ function initialize(){
         });
     }
 
-    document.getElementById("particleStat").textContent=particles.length;
+    particleStat.textContent=particles.length;
 }
 
 /* PARTICLE EXPLOSION */
 function burst(x,y,amount=180,force=5){
+
     for(let i=0;i<amount;i++){
+
         particles.push(
             createParticle(
                 x,y,
@@ -553,19 +646,23 @@ function burst(x,y,amount=180,force=5){
 
 /* BACKGROUND */
 function drawBackground(){
+
     ctx.fillStyle="rgba(5,7,19,0.23)";
     ctx.fillRect(0,0,W,H);
 
     for(const star of stars){
+
         const twinkle=.5+Math.sin(elapsed*1.3+star.phase)*.35;
 
         ctx.fillStyle=`rgba(180,205,255,${star.alpha*twinkle})`;
+
         ctx.fillRect(star.x,star.y,star.size,star.size);
     }
 }
 
 /* PHYSICS ENGINE */
 function update(dt){
+
     const cx=W/2;
     const cy=H/2;
 
@@ -573,52 +670,68 @@ function update(dt){
     const pulseActive=elapsed<pointer.pulseUntil;
 
     for(let i=particles.length-1;i>=0;i--){
+
         const p=particles[i];
 
         let dx=cx-p.x;
         let dy=cy-p.y;
 
         let distance=Math.sqrt(dx*dx+dy*dy+100);
+
         const orbitForce=gravityStrength/Math.max(distance,20);
 
         p.vx+=(-dy/distance)*orbitForce*22*dt;
         p.vy+=(dx/distance)*orbitForce*22*dt;
 
-        if(pointer.down||pulseActive||mode==="blackhole"){
+        /* POINTER INTERACTION */
+        const pointerActive=
+            pointer.down ||
+            pulseActive ||
+            (mode==="blackhole" && pointer.x>=0);
+
+        if(pointerActive){
+
             const px=pointer.x-p.x;
             const py=pointer.y-p.y;
 
             const d=Math.sqrt(px*px+py*py+150);
 
-            if(d<500){
-                let direction=mode==="repel"?-1:1;
+            if(d<500 && mode!=="normal"){
+
+                const direction=mode==="repel"?-1:1;
+
                 let strength=mode==="blackhole"?2.5:.09;
 
-                if(!pointer.down&&pulseActive)strength*=.65;
-
-                if(mode!=="normal"){
-                    p.vx+=direction*px/d*strength*dt*60;
-                    p.vy+=direction*py/d*strength*dt*60;
+                if(!pointer.down && pulseActive){
+                    strength*=.65;
                 }
+
+                p.vx+=direction*px/d*strength*dt*60;
+                p.vy+=direction*py/d*strength*dt*60;
             }
         }
 
+        /* COSMIC SWIRL */
         p.vx+=Math.sin(elapsed*.35+p.phase)*.009*dt*60;
         p.vy+=Math.cos(elapsed*.35+p.phase)*.009*dt*60;
 
+        /* FRICTION */
         p.vx*=.996;
         p.vy*=.996;
 
+        /* MOVEMENT */
         p.x+=p.vx*speed*dt*60;
         p.y+=p.vy*speed*dt*60;
 
         p.life-=.00008*dt*60;
 
+        /* RECYCLE PARTICLES */
         if(
             p.x<-50||p.x>W+50||
             p.y<-50||p.y>H+50||
             p.life<=0
         ){
+
             const angle=random(0,Math.PI*2);
             const r=random(10,Math.min(W,H)*.35);
 
@@ -627,6 +740,7 @@ function update(dt){
 
             p.vx=0;
             p.vy=0;
+
             p.life=random(.7,1.4);
 
             p.color=palettes[theme][
@@ -638,7 +752,9 @@ function update(dt){
 
 /* DRAW PARTICLES */
 function drawParticles(){
+
     for(const p of particles){
+
         ctx.globalAlpha=Math.min(1,p.life);
         ctx.fillStyle=p.color;
 
@@ -652,6 +768,7 @@ function drawParticles(){
 
 /* CENTER GLOW */
 function drawCenter(){
+
     const cx=W/2;
     const cy=H/2;
 
@@ -667,12 +784,14 @@ function drawCenter(){
 
 /* POINTER INDICATOR */
 function drawPointer(){
+
     if(pointer.x<0)return;
 
     ctx.beginPath();
 
     ctx.arc(
-        pointer.x,pointer.y,
+        pointer.x,
+        pointer.y,
         mode==="blackhole"?35:18,
         0,Math.PI*2
     );
@@ -684,11 +803,13 @@ function drawPointer(){
 
 /* ANIMATION LOOP */
 function frame(timestamp){
+
     requestAnimationFrame(frame);
 
     if(!lastTime)lastTime=timestamp;
 
     const dt=Math.min((timestamp-lastTime)/1000,.04);
+
     lastTime=timestamp;
 
     if(!running)return;
@@ -701,26 +822,34 @@ function frame(timestamp){
     drawParticles();
     drawPointer();
 
-    document.getElementById("particleStat").textContent=particles.length;
+    particleStat.textContent=particles.length;
 }
 
 /* MODE SELECTION */
 function setMode(newMode){
+
     mode=newMode;
 
     ["attract","repel","blackhole","normal"].forEach(id=>{
-        document.getElementById(id).classList.toggle("active",id===newMode);
+
+        document.getElementById(id).classList.toggle(
+            "active",
+            id===newMode
+        );
     });
 
-    document.getElementById("modeStat").textContent=newMode.toUpperCase();
+    modeStat.textContent=newMode.toUpperCase();
 }
 
 /* PARTICLE COUNT */
 function updateCount(){
+
     const difference=targetCount-particles.length;
 
     if(difference>0){
+
         for(let i=0;i<difference;i++){
+
             const angle=random(0,Math.PI*2);
             const radius=random(0,Math.min(W,H)*.4);
 
@@ -728,26 +857,36 @@ function updateCount(){
                 createParticle(
                     W/2+Math.cos(angle)*radius,
                     H/2+Math.sin(angle)*radius,
-                    angle,random(.1,.7)
+                    angle,
+                    random(.1,.7)
                 )
             );
         }
+
     }else if(difference<0){
+
         particles.splice(targetCount);
     }
+
+    particleStat.textContent=particles.length;
 }
 
-/* POINTER HANDLING */
+/* POINTER POSITION */
 function updatePointer(e){
+
     const rect=canvas.getBoundingClientRect();
+
     pointer.x=e.clientX-rect.left;
     pointer.y=e.clientY-rect.top;
 }
 
+/* POINTER DOWN */
 canvas.addEventListener("pointerdown",e=>{
+
     if(e.pointerType==="mouse"&&e.button!==0)return;
 
     e.preventDefault();
+
     updatePointer(e);
 
     pointer.down=true;
@@ -761,22 +900,29 @@ canvas.addEventListener("pointerdown",e=>{
     if(mode==="normal"){
         burst(pointer.x,pointer.y,100,4);
     }
+
 },{passive:false});
 
+/* POINTER MOVE */
 canvas.addEventListener("pointermove",e=>{
+
     if(
-        pointer.pointerId!==null&&
+        pointer.pointerId!==null &&
         e.pointerId!==pointer.pointerId
     )return;
 
     updatePointer(e);
 
     if(pointer.down&&mode!=="normal"){
+
         for(let i=0;i<3;i++){
+
             particles.push(
                 createParticle(
-                    pointer.x,pointer.y,
-                    random(0,Math.PI*2),random(.1,1)
+                    pointer.x,
+                    pointer.y,
+                    random(0,Math.PI*2),
+                    random(.1,1)
                 )
             );
         }
@@ -785,12 +931,15 @@ canvas.addEventListener("pointermove",e=>{
             particles.splice(0,particles.length-2400);
         }
     }
+
 },{passive:false});
 
+/* POINTER RELEASE */
 function releasePointer(e){
+
     if(
-        pointer.pointerId!==null&&
-        e.pointerId!==undefined&&
+        pointer.pointerId!==null &&
+        e.pointerId!==undefined &&
         e.pointerId!==pointer.pointerId
     )return;
 
@@ -802,6 +951,7 @@ window.addEventListener("pointerup",releasePointer);
 window.addEventListener("pointercancel",releasePointer);
 
 window.addEventListener("blur",()=>{
+
     pointer.down=false;
     pointer.pointerId=null;
 });
@@ -810,798 +960,132 @@ canvas.addEventListener("contextmenu",e=>e.preventDefault());
 
 /* PARTICLE COUNT CONTROL */
 document.getElementById("count").addEventListener("input",e=>{
+
     targetCount=Number(e.target.value);
+
     document.getElementById("countValue").textContent=targetCount;
+
     updateCount();
 });
 
 /* SPEED CONTROL */
 document.getElementById("speed").addEventListener("input",e=>{
+
     speed=Number(e.target.value);
-    document.getElementById("speedValue").textContent=speed.toFixed(1)+"x";
+
+    document.getElementById("speedValue").textContent=
+        speed.toFixed(1)+"x";
 });
 
 /* GRAVITY CONTROL */
-document.getElementById("gravity").addEventListener("input",eVA</button>
-        <button id="pause">Ⅱ PAUSE</button>
-        <button id="reset">↻ RESET</button>
-        <button id="fullscreen">⛶ FULLSCREEN</button>
-    </div>
-</div>
-
-<button class="menu-toggle app-ui" id="menuToggle" aria-label="Hide controls">›</button>
-
-<div class="stats app-ui">
-    PARTICLES: <strong id="particleStat">900</strong><br>
-    MODE: <strong id="modeStat">ATTRACT</strong><br>
-    STATUS: <strong id="statusStat">RUNNING</strong>
-</div>
-
-<div class="hint app-ui">
-    TOUCH TO CONTROL<br>
-    TAP FOR COSMIC ENERGY
-</div>
-
-<div class="credit app-ui">MADE BY ALFAIZ</div>
-
-<script>
-const canvas = document.getElementById("universe");
-const ctx = canvas.getContext("2d",{alpha:false});
-
-let W,H,DPR;
-let particles=[];
-let stars=[];
-
-let running=true;
-let mode="attract";
-
-let pointer={
-    x:-1000,y:-1000,
-    down:false,
-    pulseUntil:0,
-    pointerId:null
-};
-
-let speed=1;
-let gravity=.5;
-let targetCount=900;
-let theme="galaxy";
-
-let lastTime=0;
-let elapsed=0;
-
-const palettes={
-    galaxy:["#00e5ff","#4169ff","#a855f7","#ffffff"],
-    nebula:["#ff00cc","#9b5cff","#5b21b6","#ffb6ff"],
-    fire:["#fff176","#ff9800","#ff3d00","#ff1744"],
-    ice:["#ffffff","#b9f2ff","#00ffff","#d7faff"],
-    matrix:["#b6ff00","#39ff14","#00cc66","#eaffea"]
-};
-
-function resize(){
-    DPR=Math.min(window.devicePixelRatio||1,1.25);
-    W=window.innerWidth;
-    H=window.innerHeight;
-
-    canvas.width=Math.floor(W*DPR);
-    canvas.height=Math.floor(H*DPR);
-
-    canvas.style.width=W+"px";
-    canvas.style.height=H+"px";
-
-    ctx.setTransform(DPR,0,0,DPR,0,0);
-    createStars();
-}
-
-function random(min,max){
-    return Math.random()*(max-min)+min;
-}
-
-function createStars(){
-    stars=[];
-    const amount=Math.min(220,Math.floor(W*H/4500));
-
-    for(let i=0;i<amount;i++){
-        stars.push({
-            x:Math.random()*W,
-            y:Math.random()*H,
-            size:random(.3,1.5),
-            alpha:random(.15,.8),
-            phase:random(0,6.28)
-        });
-    }
-}
-
-function createParticle(x,y,angle,velocity){
-    const colors=palettes[theme];
-
-    return{
-        x,y,
-        vx:Math.cos(angle)*velocity,
-        vy:Math.sin(angle)*velocity,
-        size:random(.6,2.1),
-        color:colors[Math.floor(Math.random()*colors.length)],
-        phase:random(0,6.28),
-        life:random(.7,1.4)
-    };
-}
-
-function initialize(){
-    particles=[];
-
-    const cx=W/2;
-    const cy=H/2;
-
-    for(let i=0;i<targetCount;i++){
-        const angle=Math.random()*Math.PI*2;
-        const distance=Math.sqrt(Math.random())*Math.min(W,H)*.46;
-
-        const x=cx+Math.cos(angle)*distance;
-        const y=cy+Math.sin(angle)*distance*.7;
-
-        const orbit=random(.1,1.1);
-
-        particles.push({
-            x,y,
-            vx:-Math.sin(angle)*orbit,
-            vy:Math.cos(angle)*orbit,
-            size:random(.6,2),
-            color:palettes[theme][Math.floor(Math.random()*palettes[theme].length)],
-            phase:random(0,6.28),
-            life:random(.7,1.4)
-        });
-    }
-}
-
-function burst(x,y,amount=180,force=5){
-    for(let i=0;i<amount;i++){
-        particles.push(
-            createParticle(
-                x,y,
-                random(0,Math.PI*2),
-                random(.5,force)
-            )
-        );
-    }
-
-    if(particles.length>2400){
-        particles.splice(0,particles.length-2400);
-    }
-}
-
-function drawBackground(){
-    ctx.fillStyle="rgba(5,7,19,0.23)";
-    ctx.fillRect(0,0,W,H);
-
-    for(const star of stars){
-        const twinkle=.5+Math.sin(elapsed*1.3+star.phase)*.35;
-
-        ctx.fillStyle=`rgba(180,205,255,${star.alpha*twinkle})`;
-        ctx.fillRect(star.x,star.y,star.size,star.size);
-    }
-}
-
-function update(dt){
-    const cx=W/2;
-    const cy=H/2;
-
-    const gravityStrength=gravity*.035;
-    const pulseActive=elapsed<pointer.pulseUntil;
-
-    for(let i=particles.length-1;i>=0;i--){
-        const p=particles[i];
-
-        let dx=cx-p.x;
-        let dy=cy-p.y;
-
-        let distance=Math.sqrt(dx*dx+dy*dy+100);
-        const orbitForce=gravityStrength/Math.max(distance,20);
-
-        p.vx+=(-dy/distance)*orbitForce*22*dt;
-        p.vy+=(dx/distance)*orbitForce*22*dt;
-
-        if(pointer.down||pulseActive||mode==="blackhole"){
-            const px=pointer.x-p.x;
-            const py=pointer.y-p.y;
-
-            const d=Math.sqrt(px*px+py*py+150);
-
-            if(d<500){
-                let direction=mode==="repel"?-1:1;
-                let strength=mode==="blackhole"?2.5:.09;
-
-                if(!pointer.down&&pulseActive)strength*=.65;
-
-                p.vx+=direction*px/d*strength*dt*60;
-                p.vy+=direction*py/d*strength*dt*60;
-            }
-        }
-
-        p.vx+=Math.sin(elapsed*.35+p.phase)*.009*dt*60;
-        p.vy+=Math.cos(elapsed*.35+p.phase)*.009*dt*60;
-
-        p.vx*=.996;
-        p.vy*=.996;
-
-        p.x+=p.vx*speed*dt*60;
-        p.y+=p.vy*speed*dt*60;
-
-        p.life-=.00008*dt*60;
-
-        if(
-            p.x<-50||p.x>W+50||
-            p.y<-50||p.y>H+50||
-            p.life<=0
-        ){
-            const angle=random(0,Math.PI*2);
-            const r=random(10,Math.min(W,H)*.35);
-
-            p.x=cx+Math.cos(angle)*r;
-            p.y=cy+Math.sin(angle)*r;
-
-            p.vx=0;
-            p.vy=0;
-            p.life=random(.7,1.4);
-
-            p.color=palettes[theme][
-                Math.floor(Math.random()*palettes[theme].length)
-            ];
-        }
-    }
-}
-
-function drawParticles(){
-    for(const p of particles){
-        ctx.globalAlpha=Math.min(1,p.life);
-        ctx.fillStyle=p.color;
-
-        ctx.beginPath();
-        ctx.arc(p.x,p.y,p.size,0,Math.PI*2);
-        ctx.fill();
-    }
-
-    ctx.globalAlpha=1;
-}
-
-function drawCenter(){
-    const cx=W/2;
-    const cy=H/2;
-
-    const glow=ctx.createRadialGradient(cx,cy,0,cx,cy,100);
-
-    glow.addColorStop(0,"rgba(100,130,255,.09)");
-    glow.addColorStop(.4,"rgba(80,110,255,.035)");
-    glow.addColorStop(1,"rgba(5,7,19,0)");
-
-    ctx.fillStyle=glow;
-    ctx.fillRect(cx-100,cy-100,200,200);
-}
-
-function drawPointer(){
-    if(pointer.x<0)return;
-
-    ctx.beginPath();
-
-    ctx.arc(
-        pointer.x,pointer.y,
-        mode==="blackhole"?35:18,
-        0,Math.PI*2
-    );
-
-    ctx.strokeStyle="rgba(115,210,255,.4)";
-    ctx.lineWidth=1;
-    ctx.stroke();
-}
-
-function frame(timestamp){
-    requestAnimationFrame(frame);
-
-    if(!lastTime)lastTime=timestamp;
-
-    const dt=Math.min((timestamp-lastTime)/1000,.04);
-    lastTime=timestamp;
-
-    if(!running)return;
-
-    elapsed+=dt;
-
-    drawBackground();
-    update(dt);
-    drawCenter();
-    drawParticles();
-    drawPointer();
-
-    document.getElementById("particleStat").textContent=particles.length;
-}
-
-function setMode(newMode){
-    mode=newMode;
-
-    ["attract","repel","blackhole","normal"].forEach(id=>{
-        document.getElementById(id).classList.toggle("active",id===newMode);
-    });
-
-    document.getElementById("modeStat").textContent=newMode.toUpperCase();
-}
-
-function updateCount(){
-    const difference=targetCount-particles.length;
-
-    if(difference>0){
-        for(let i=0;i<difference;i++){
-            const angle=random(0,Math.PI*2);
-            const radius=random(0,Math.min(W,H)*.4);
-
-            particles.push(
-                createParticle(
-                    W/2+Math.cos(angle)*radius,
-                    H/2+Math.sin(angle)*radius,
-                    angle,random(.1,.7)
-                )
-            );
-        }
-    }else if(difference<0){
-        particles.splice(targetCount);
-    }
-}
-
-/* POINTER HANDLING */
-function updatePointer(e){
-    const rect=canvas.getBoundingClientRect();
-    pointer.x=e.clientX-rect.left;
-    pointer.y=e.clientY-rect.top;
-}
-
-canvas.addEventListener("pointerdown",e=>{
-    if(e.pointerType==="mouse"&&e.button!==0)return;
-
-    e.preventDefault();
-    updatePointer(e);
-
-    pointer.down=true;
-    pointer.pointerId=e.pointerId;
-    pointer.pulseUntil=elapsed+.7;
-
-    try{canvas.setPointerCapture(e.pointerId)}catch(_){}
-
-    if(mode==="normal"){
-        burst(pointer.x,pointer.y,100,4);
-    }
-},{passive:false});
-
-canvas.addEventListener("pointermove",e=>{
-    if(
-        pointer.pointerId!==null&&
-        e.pointerId!==pointer.pointerId
-    )return;
-
-    updatePointer(e);
-
-    if(pointer.down&&mode!=="normal"){
-        for(let i=0;i<3;i++){
-            particles.push(
-                createParticle(
-                    pointer.x,pointer.y,
-                    random(0,Math.PI*2),random(.1,1)
-                )
-            );
-        }
-
-        if(particles.length>2400){
-            particles.splice(0,particles.length-2400);
-        }
-    }
-},{passive:false});
-
-function releasePointer(e){
-    if(
-        pointer.pointerId!==null&&
-        e.pointerId!==undefined&&
-        e.pointerId!==pointer.pointerId
-    )return;
-
-    pointer.down=false;
-    pointer.pointerId=null;
-}
-
-window.addEventListener("pointerup",releasePointer);
-window.addEventListener("pointercancel",releasePointer);
-
-window.addEventListener("blur",()=>{
-    pointer.down=false;
-    pointer.pointerId=null;
-});
-
-canvas.addEventListener("contextmenu",e=>e.preventDefault());
-
-/* CONTROLS */
-document.getElementById("count").addEventListener("input",e=>{
-    targetCount=Number(e.target.value);
-    document.getElementById("countValue").textContent=targetCount;
-    updateCount();
-});
-
-document.getElementById("speed").addEventListener("input",e=>{
-    speed=Number(e.target.value);
-    document.getElementById("speedValue").textContent=speed.toFixed(1)+"x";
-});
-
 document.getElementById("gravity").addEventListener("input",e=>{
+
     gravity=Number(e.target.value)/100;
-    document.getElementById("gravityValue").textContent=e.target.value+"%";
+
+    document.getElementById("gravityValue").textContent=
+        e.target.value+"%";
 });
 
+/* COSMIC THEME */
 document.getElementById("theme").addEventListener("change",e=>{
+
     theme=e.target.value;
 
     particles.forEach(p=>{
+
         p.color=palettes[theme][
             Math.floor(Math.random()*palettes[theme].length)
         ];
     });
 });
 
+/* MODE BUTTONS */
 ["attract","repel","blackhole","normal"].forEach(id=>{
+
     document.getElementById(id).addEventListener("click",()=>{
-        set pulseActive = elapsed < pointer.pulseUntil;
-
-    for (let i = particles.length - 1; i >= 0; i--) {
-        const p = particles[i];
-
-        let dx = cx - p.x;
-        let dy = cy - p.y;
-
-        let distance = Math.sqrt(dx * dx + dy * dy + 100);
-
-        const orbitForce = gravityStrength / Math.max(distance, 20);
-
-        p.vx += (-dy / distance) * orbitForce * 22 * dt;
-        p.vy += (dx / distance) * orbitForce * 22 * dt;
-
-        // Touch and mouse attraction / repulsion
-        if (pointer.down || pulseActive || mode === "blackhole") {
-            const px = pointer.x - p.x;
-            const py = pointer.y - p.y;
-
-            const d = Math.sqrt(px * px + py * py + 150);
-
-            if (d < 500) {
-                let direction = mode === "repel" ? -1 : 1;
-
-                let strength = mode === "blackhole" ? 2.5 : .09;
-
-                if (!pointer.down && pulseActive) {
-                    strength *= .65;
-                }
-
-                p.vx += direction * px / d * strength * dt * 60;
-                p.vy += direction * py / d * strength * dt * 60;
-            }
-        }
-
-        // Cosmic swirl
-        p.vx += Math.sin(elapsed * .35 + p.phase) * .009 * dt * 60;
-        p.vy += Math.cos(elapsed * .35 + p.phase) * .009 * dt * 60;
-
-        p.vx *= .996;
-        p.vy *= .996;
-
-        p.x += p.vx * speed * dt * 60;
-        p.y += p.vy * speed * dt * 60;
-
-        p.life -= .00008 * dt * 60;
-
-        if (
-            p.x < -50 || p.x > W + 50 ||
-            p.y < -50 || p.y > H + 50 ||
-            p.life <= 0
-        ) {
-            const angle = random(0, Math.PI * 2);
-            const r = random(10, Math.min(W, H) * .35);
-
-            p.x = cx + Math.cos(angle) * r;
-            p.y = cy + Math.sin(angle) * r;
-
-            p.vx = 0;
-            p.vy = 0;
-
-            p.life = random(.7, 1.4);
-
-            p.color = palettes[theme][
-                Math.floor(Math.random() * palettes[theme].length)
-            ];
-        }
-    }
-}
-
-function drawParticles() {
-    for (const p of particles) {
-        ctx.globalAlpha = Math.min(1, p.life);
-        ctx.fillStyle = p.color;
-
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-        ctx.fill();
-    }
-
-    ctx.globalAlpha = 1;
-}
-
-function drawCenter() {
-    const cx = W / 2;
-    const cy = H / 2;
-
-    const glow = ctx.createRadialGradient(cx, cy, 0, cx, cy, 100);
-
-    glow.addColorStop(0, "rgba(100,130,255,.09)");
-    glow.addColorStop(.4, "rgba(80,110,255,.035)");
-    glow.addColorStop(1, "rgba(5,7,19,0)");
-
-    ctx.fillStyle = glow;
-    ctx.fillRect(cx - 100, cy - 100, 200, 200);
-}
-
-function drawPointer() {
-    if (pointer.x < 0) return;
-
-    ctx.beginPath();
-
-    ctx.arc(
-        pointer.x,
-        pointer.y,
-        mode === "blackhole" ? 35 : 18,
-        0,
-        Math.PI * 2
-    );
-
-    ctx.strokeStyle = "rgba(115,210,255,.4)";
-    ctx.lineWidth = 1;
-    ctx.stroke();
-}
-
-function frame(timestamp) {
-    requestAnimationFrame(frame);
-
-    if (!lastTime) lastTime = timestamp;
-
-    const dt = Math.min((timestamp - lastTime) / 1000, .04);
-
-    lastTime = timestamp;
-
-    if (!running) return;
-
-    elapsed += dt;
-
-    drawBackground();
-    update(dt);
-    drawCenter();
-    drawParticles();
-    drawPointer();
-
-    document.getElementById("particleStat").textContent = particles.length;
-}
-
-function setMode(newMode) {
-    mode = newMode;
-
-    ["attract", "repel", "blackhole", "normal"].forEach(id => {
-        document.getElementById(id).classList.toggle("active", id === newMode);
-    });
-
-    document.getElementById("modeStat").textContent = newMode.toUpperCase();
-}
-
-function updateCount() {
-    const difference = targetCount - particles.length;
-
-    if (difference > 0) {
-        for (let i = 0; i < difference; i++) {
-            const angle = random(0, Math.PI * 2);
-            const radius = random(0, Math.min(W, H) * .4);
-
-            particles.push(
-                createParticle(
-                    W / 2 + Math.cos(angle) * radius,
-                    H / 2 + Math.sin(angle) * radius,
-                    angle,
-                    random(.1, .7)
-                )
-            );
-        }
-    } else if (difference < 0) {
-        particles.splice(targetCount);
-    }
-}
-
-// Improved pointer handling for touch and mouse
-function updatePointer(e) {
-    const rect = canvas.getBoundingClientRect();
-
-    pointer.x = e.clientX - rect.left;
-    pointer.y = e.clientY - rect.top;
-}
-
-canvas.addEventListener("pointerdown", e => {
-    if (e.pointerType === "mouse" && e.button !== 0) return;
-
-    e.preventDefault();
-
-    updatePointer(e);
-
-    pointer.down = true;
-    pointer.pointerId = e.pointerId;
-    pointer.pulseUntil = elapsed + .7;
-
-    try {
-        canvas.setPointerCapture(e.pointerId);
-    } catch (_) {}
-
-    if (mode === "normal") {
-        burst(pointer.x, pointer.y, 100, 4);
-    }
-}, { passive: false });
-
-canvas.addEventListener("pointermove", e => {
-    if (
-        pointer.pointerId !== null &&
-        e.pointerId !== pointer.pointerId
-    ) return;
-
-    updatePointer(e);
-
-    if (pointer.down && mode !== "normal") {
-        for (let i = 0; i < 3; i++) {
-            particles.push(
-                createParticle(
-                    pointer.x,
-                    pointer.y,
-                    random(0, Math.PI * 2),
-                    random(.1, 1)
-                )
-            );
-        }
-
-        if (particles.length > 2400) {
-            particles.splice(0, particles.length - 2400);
-        }
-    }
-}, { passive: false });
-
-function releasePointer(e) {
-    if (
-        pointer.pointerId !== null &&
-        e.pointerId !== undefined &&
-        e.pointerId !== pointer.pointerId
-    ) return;
-
-    pointer.down = false;
-    pointer.pointerId = null;
-}
-
-window.addEventListener("pointerup", releasePointer);
-window.addEventListener("pointercancel", releasePointer);
-
-window.addEventListener("blur", () => {
-    pointer.down = false;
-    pointer.pointerId = null;
-});
-
-canvas.addEventListener("contextmenu", e => e.preventDefault());
-
-// Controls
-document.getElementById("count").addEventListener("input", e => {
-    targetCount = Number(e.target.value);
-
-    document.getElementById("countValue").textContent = targetCount;
-
-    updateCount();
-});
-
-document.getElementById("speed").addEventListener("input", e => {
-    speed = Number(e.target.value);
-
-    document.getElementById("speedValue").textContent = speed.toFixed(1) + "x";
-});
-
-document.getElementById("gravity").addEventListener("input", e => {
-    gravity = Number(e.target.value) / 100;
-
-    document.getElementById("gravityValue").textContent = e.target.value + "%";
-});
-
-document.getElementById("theme").addEventListener("change", e => {
-    theme = e.target.value;
-
-    particles.forEach(p => {
-        p.color = palettes[theme][
-            Math.floor(Math.random() * palettes[theme].length)
-        ];
+        setMode(id);
     });
 });
 
-["attract", "repel", "blackhole", "normal"].forEach(id => {
-    document.getElementById(id).addEventListener("click", () => setMode(id));
+/* SUPERNOVA */
+document.getElementById("explode").addEventListener("click",()=>{
+
+    burst(W/2,H/2,400,8);
 });
 
-document.getElementById("explode").addEventListener("click", () => {
-    burst(W / 2, H / 2, 400, 8);
+/* PAUSE / RESUME */
+document.getElementById("pause").addEventListener("click",e=>{
+
+    running=!running;
+
+    e.target.textContent=running?"Ⅱ PAUSE":"▶ RESUME";
+
+    statusStat.textContent=running?"RUNNING":"PAUSED";
 });
 
-document.getElementById("pause").addEventListener("click", e => {
-    running = !running;
+/* RESET */
+document.getElementById("reset").addEventListener("click",()=>{
 
-    e.target.textContent = running ? "Ⅱ PAUSE" : "▶ RESUME";
-
-    document.getElementById("statusStat").textContent =
-        running ? "RUNNING" : "PAUSED";
-});
-
-document.getElementById("reset").addEventListener("click", () => {
     initialize();
 
-    ctx.fillStyle = "#050713";
-    ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle="#050713";
+    ctx.fillRect(0,0,W,H);
 });
 
-document.getElementById("fullscreen").addEventListener("click", async () => {
-    try {
-        if (!document.fullscreenElement) {
+/* FULLSCREEN */
+document.getElementById("fullscreen").addEventListener("click",async()=>{
+
+    try{
+
+        if(!document.fullscreenElement){
+
             await document.documentElement.requestFullscreen();
-        } else {
+
+        }else{
+
             await document.exitFullscreen();
         }
-    } catch (error) {
-        console.log("Fullscreen unavailable", error);
+
+    }catch(error){
+
+        console.log("Fullscreen unavailable",error);
     }
 });
 
-// Slide-out menu
-const panel = document.getElementById("panel");
-const menuToggle = document.getElementById("menuToggle");
+/* SLIDE-OUT MENU */
+menuToggle.addEventListener("click",()=>{
 
-menuToggle.addEventListener("click", () => {
-    const closed = panel.classList.toggle("hidden");
+    const closed=panel.classList.toggle("hidden");
 
-    menuToggle.classList.toggle("closed", closed);
+    menuToggle.classList.toggle("closed",closed);
 
-    menuToggle.textContent = closed ? "‹" : "›";
+    menuToggle.textContent=closed?"‹":"›";
 
     menuToggle.setAttribute(
         "aria-label",
-        closed ? "Show controls" : "Hide controls"
+        closed?"Show controls":"Hide controls"
     );
 });
 
-// Start
-window.addEventListener("resize", () => {
+/* WINDOW RESIZE */
+window.addEventListener("resize",()=>{
+
     resize();
 
-    ctx.fillStyle = "#050713";
-    ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle="#050713";
+    ctx.fillRect(0,0,W,H);
 });
 
+/* START UNIVERSE */
 resize();
 initialize();
 
-ctx.fillStyle = "#050713";
-ctx.fillRect(0, 0, W, H);
+ctx.fillStyle="#050713";
+ctx.fillRect(0,0,W,H);
 
 requestAnimationFrame(frame);
+
 </script>
-<div style="
-    position:fixed;
-    bottom:8px;
-    left:50%;
-    transform:translateX(-50%);
-    z-index:3;
-    font-size:9px;
-    letter-spacing:2px;
-    color:rgba(160,180,230,.55);
-    pointer-events:none;
-    white-space:nowrap;
-">
-    MADE BY ALFAIZ
-</div>
-    
+
 </body>
 </html>
